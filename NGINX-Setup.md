@@ -2,6 +2,8 @@
 
 2. As described in the url above, on Ubuntu the NGINX config resides in ```/etc/nginx/nginx.conf```. Open this in a suitable editor, like ```sudo gedit /etc/nginx/nginx.conf```, mark and delete everything, and copy in the configuration settings below. Save the file.
 
+3. Run ```sudo systemctl restart nginx```
+
 ```
 worker_processes  4; # Mind this number...no more than 2 workers per core.
 
@@ -75,5 +77,3 @@ http {
   }
 }
 ```
-
-3. Run ```sudo systemctl restart nginx```
