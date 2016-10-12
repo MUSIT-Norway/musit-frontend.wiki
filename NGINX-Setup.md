@@ -1,15 +1,14 @@
 1. Install NGINX like described here: 
-```
-sudo apt-get update
-sudo apt-get install nginx
-sudo update-rc.d nginx enable
-```
+  ```
+  sudo apt-get update
+  sudo apt-get install nginx
+  sudo update-rc.d nginx enable
+  ```
 
 2. As described in the url above, on Ubuntu the NGINX config resides in ```/etc/nginx/nginx.conf```. Open this in a suitable editor, like ```sudo gedit /etc/nginx/nginx.conf```, mark and delete everything, and copy in the configuration settings below in #4. Save the file.
 
 3. Run ```sudo systemctl restart nginx```
 
-4. 
 ```
 worker_processes  4; # Mind this number...no more than 2 workers per core.
 
