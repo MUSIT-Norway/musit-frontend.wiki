@@ -1,4 +1,10 @@
-1. Install NGINX like described here: https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-16-04
+1. Install NGINX like described here: 
+
+```
+sudo apt-get update
+sudo apt-get install nginx
+```
+
 
 2. As described in the url above, on Ubuntu the NGINX config resides in ```/etc/nginx/nginx.conf```. Open this in a suitable editor, like ```sudo gedit /etc/nginx/nginx.conf```, mark and delete everything, and copy in the configuration settings below. Save the file.
 
