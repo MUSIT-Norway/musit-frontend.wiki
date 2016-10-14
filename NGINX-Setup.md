@@ -47,55 +47,11 @@ http {
     proxy_buffering off;
 
     location /musit {
-      proxy_pass http://localhost:8080/musit;
-      proxy_no_cache 1;
-      proxy_redirect default; # off;
-      proxy_set_header X-Real-IP $remote_addr;
-      proxy_set_header Host $host;
-      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-      proxy_set_header X-NginX-Proxy true;
-      proxy_http_version 1.1;
-      proxy_read_timeout 1200s;
+      proxy_pass http://localhost/musit;
     }
 
-    location /api/geolocation/ {
-      proxy_pass http://localhost:7073/;
-      proxy_no_cache 1;
-      proxy_redirect default; # off;
-      proxy_set_header X-Real-IP $remote_addr;
-      proxy_set_header Host $host;
-      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-      proxy_set_header X-NginX-Proxy true;
-      proxy_http_version 1.1;
-      proxy_read_timeout 1200s;
-    }
-
-    location /api/thingaggregate/ {
-      proxy_pass http://localhost:7070/;
-      proxy_no_cache 1;
-      proxy_redirect default; # off;
-      proxy_set_header X-Real-IP $remote_addr;
-      proxy_set_header Host $host;
-      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-      proxy_set_header X-NginX-Proxy true;
-      proxy_http_version 1.1;
-      proxy_read_timeout 1200s;
-    }
-
-    location /api/actor/ {
-      proxy_pass http://localhost:7072/;
-      proxy_no_cache 1;
-      proxy_redirect default; # off;
-      proxy_set_header X-Real-IP $remote_addr;
-      proxy_set_header Host $host;
-      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-      proxy_set_header X-NginX-Proxy true;
-      proxy_http_version 1.1;
-      proxy_read_timeout 1200s;
-    }
-
-    location /api/storagefacility/ {
-      proxy_pass http://localhost:7075/;
+    location /api {
+      proxy_pass http://localhost/api;
       proxy_no_cache 1;
       proxy_redirect default; # off;
       proxy_set_header X-Real-IP $remote_addr;
