@@ -74,6 +74,18 @@ http {
       proxy_read_timeout 1200s;
     }
 
+    location /api/auth/service/auth/ {
+      proxy_pass http://localhost:7074/service/auth/;
+      proxy_no_cache 1;
+      proxy_redirect default; # off;
+      proxy_set_header X-Real-IP $remote_addr;
+      proxy_set_header Host $host;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-NginX-Proxy true;
+      proxy_http_version 1.1;
+      proxy_read_timeout 1200s;
+    }
+
     location /api/barcode/ {
       proxy_pass http://localhost:7076/service_barcode/;
       proxy_no_cache 1;
