@@ -61,42 +61,34 @@ http {
 
     location /musit {
       proxy_pass http://localhost/musit;
-      proxy_redirect default; # off;
     }
 
     location /api {
       proxy_pass http://localhost/api;
-      proxy_redirect default; # off;
     }
 
     location /service_auth {
       proxy_pass http://localhost:7074/service_auth;
-      proxy_redirect default; # off;
     }
 
     location /api/auth/service/auth/ {
       proxy_pass http://localhost:7074/service_auth/service/auth/;
-      proxy_redirect default; # off;
     }
 
     location /api/auth/rest/ {
       proxy_pass http://localhost:7074/service_auth/rest/;
-      proxy_redirect default; # off;
     }
 
     location /api/barcode/ {
       proxy_pass http://localhost:7076/service_barcode/;
-      proxy_redirect default; # off;
     }
 
     location /service_barcode/ {
       proxy_pass http://localhost:7076/service_barcode/;
-      proxy_redirect default; # off;
     }
 
     location / {
       proxy_pass http://localhost:3000;
-      proxy_redirect default; # off;
     }
 
     # redirect server error pages to the static page /50x.html
