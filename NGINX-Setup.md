@@ -9,7 +9,7 @@
 
 3. Run ```sudo systemctl restart nginx```
 
-```
+```bash
 worker_processes  4; # Mind this number...no more than 2 workers per core.
 
 events {
