@@ -25,6 +25,8 @@ http {
   sendfile        on;
   keepalive_timeout  65;
 
+  client_max_body_size 2048M;
+
   gzip on;
   gzip_comp_level 1;
   gzip_min_length 1000;
@@ -33,95 +35,68 @@ http {
   # Add a vary header for downstream proxies to avoid sending cached gzipped files to IE6
   gzip_vary on;
 
+  # For the geeks: "A man is not dead while his name is still spoken." -Terry Pratchett
+  add_header X-Clacks-Overhead "GNU Terry Pratchett";
+
+  # Shared proxy settings
+  proxy_no_cache 1;
+
+  proxy_set_header X-Real-IP $remote_addr;
+  proxy_set_header Host $host;
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header X-NginX-Proxy true;
+  proxy_set_header Upgrade $http_upgrade;
+  proxy_set_header Connection "upgrade";
+
+  proxy_http_version 1.1;
+  proxy_read_timeout 1200s;
+
+  # Turn off proxy buffering...
+  proxy_request_buffering off;
+  proxy_buffering off;
+
   server {
     listen       8888;
     server_name  localhost;
 
-    # For the geeks: "A man is not dead while his name is still spoken." -Terry Pratchett
-    add_header X-Clacks-Overhead "GNU Terry Pratchett";
-
-    client_max_body_size 2048M;
-
-    # Proxy buffering settings...
-    proxy_request_buffering off;
-    proxy_buffering off;
-
     location /musit {
       proxy_pass http://localhost/musit;
+      proxy_redirect default; # off;
     }
 
     location /api {
       proxy_pass http://localhost/api;
-      proxy_no_cache 1;
       proxy_redirect default; # off;
-      proxy_set_header X-Real-IP $remote_addr;
-      proxy_set_header Host $host;
-      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-      proxy_set_header X-NginX-Proxy true;
-      proxy_http_version 1.1;
-      proxy_read_timeout 1200s;
     }
 
-    location /api/auth/rest/ {
-      proxy_pass http://localhost:7074/rest/;
-      proxy_no_cache 1;
+    location /service_auth {
+      proxy_pass http://localhost:7074/service_auth;
       proxy_redirect default; # off;
-      proxy_set_header X-Real-IP $remote_addr;
-      proxy_set_header Host $host;
-      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-      proxy_set_header X-NginX-Proxy true;
-      proxy_http_version 1.1;
-      proxy_read_timeout 1200s;
     }
 
     location /api/auth/service/auth/ {
-      proxy_pass http://localhost:7074/service/auth/;
-      proxy_no_cache 1;
+      proxy_pass http://localhost:7074/service_auth/service/auth/;
       proxy_redirect default; # off;
-      proxy_set_header X-Real-IP $remote_addr;
-      proxy_set_header Host $host;
-      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-      proxy_set_header X-NginX-Proxy true;
-      proxy_http_version 1.1;
-      proxy_read_timeout 1200s;
+    }
+
+    location /api/auth/rest/ {
+      proxy_pass http://localhost:7074/service_auth/rest/;
+      proxy_redirect default; # off;
     }
 
     location /api/barcode/ {
       proxy_pass http://localhost:7076/service_barcode/;
-      proxy_no_cache 1;
       proxy_redirect default; # off;
-      proxy_set_header X-Real-IP $remote_addr;
-      proxy_set_header Host $host;
-      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-      proxy_set_header X-NginX-Proxy true;
-      proxy_http_version 1.1;
-      proxy_read_timeout 1200s;
     }
 
     location /service_barcode/ {
       proxy_pass http://localhost:7076/service_barcode/;
-      proxy_no_cache 1;
       proxy_redirect default; # off;
-      proxy_set_header X-Real-IP $remote_addr;
-      proxy_set_header Host $host;
-      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-      proxy_set_header X-NginX-Proxy true;
-      proxy_http_version 1.1;
-      proxy_read_timeout 1200s;
     }
 
     location / {
       proxy_pass http://localhost:3000;
-      proxy_no_cache 1;
       proxy_redirect default; # off;
-      proxy_set_header X-Real-IP $remote_addr;
-      proxy_set_header Host $host;
-      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-      proxy_set_header X-NginX-Proxy true;
-      proxy_http_version 1.1;
-      proxy_read_timeout 1200s;
-      proxy_set_header Upgrade $http_upgrade;
-      proxy_set_header Connection "upgrade";
     }
 
     # redirect server error pages to the static page /50x.html
