@@ -87,6 +87,10 @@ http {
       proxy_pass http://localhost:7076/service_barcode/;
     }
 
+    location /api/management/ {
+      proxy_pass http://localhost:7077/service_management/;
+    }
+
     location / {
       proxy_pass http://localhost:3000;
     }
