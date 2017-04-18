@@ -1,4 +1,8 @@
 ```
+import MusitNode from '../../../models/node';
+import { Observable } from 'rxjs';
+const diff = require('deep-diff').diff;
+
 describe('MusitNode.getNodes', () => {
   it('should generate proper url and return correct response', (done) => {
     const serverResponse = {
