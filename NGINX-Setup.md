@@ -88,7 +88,7 @@ http {
     }
 
     location /api/management/ {
-      proxy_pass http://localhost:7077/service_management/;
+      proxy_pass http://localhost:7072/service_backend/;
     }
 
     location / {
