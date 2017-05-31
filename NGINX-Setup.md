@@ -59,36 +59,8 @@ http {
     listen       8888;
     server_name  localhost;
 
-    location /musit {
-      proxy_pass http://localhost/musit;
-    }
-
     location /api {
       proxy_pass http://localhost/api;
-    }
-
-    location /service_auth {
-      proxy_pass http://localhost:7074/service_auth;
-    }
-
-    location /api/auth/service/auth/ {
-      proxy_pass http://localhost:7074/service_auth/service/auth/;
-    }
-
-    location /api/auth/rest/ {
-      proxy_pass http://localhost:7074/service_auth/rest/;
-    }
-
-    location /api/barcode/ {
-      proxy_pass http://localhost:7076/service_barcode/;
-    }
-
-    location /service_barcode/ {
-      proxy_pass http://localhost:7076/service_barcode/;
-    }
-
-    location /api/management/ {
-      proxy_pass http://localhost:7072/service_backend/;
     }
 
     location / {
